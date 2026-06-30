@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boom Up | Création de compte</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell signup-shell">
+    <section class="hero-panel signup-panel">
+      <div class="brand">
+        <span class="brand-mark">BU</span>
+        <div>
+          <h1>Boom Up</h1>
+          <p>Crée ton compte et démarre l’analyse IA.</p>
+        </div>
+      </div>
+
+      <div class="signup-card">
+        <div class="login-header">
+          <h2>Créer un compte</h2>
+          <p>Complète ces informations pour finaliser ton inscription.</p>
+        </div>
+
+        <div class="selected-email-box">
+          <p>Email sélectionné :</p>
+          <span id="selected-email">-</span>
+        </div>
+
+        <form id="signup-form" class="login-form">
+          <label>
+            Nom complet
+            <input type="text" id="full-name" placeholder="Marine Dupont" required />
+          </label>
+          <label>
+            Mot de passe
+            <input type="password" id="signup-password" placeholder="••••••••" required minlength="6" />
+          </label>
+          <button type="submit" class="btn primary">Créer mon compte</button>
+          <p class="form-note">Ton compte Boom Up sera connecté à l’email choisi.</p>
+          <p id="signup-feedback" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="signup.js"></script>
+</body>
+</html>

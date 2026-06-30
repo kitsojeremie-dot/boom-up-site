@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boom Up | Tableau de bord</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="dashboard-header">
+      <div class="brand dashboard-brand">
+        <span class="brand-mark">BU</span>
+        <div>
+          <h1>Boom Up</h1>
+          <p>Tableau de bord</p>
+        </div>
+      </div>
+      <a href="index.html" class="btn secondary">Se déconnecter</a>
+    </header>
+
+    <section class="dashboard-overview">
+      <div class="overview-header">
+        <div>
+          <h2>Bienvenue sur Boom Up</h2>
+          <p>Connecte ton compte, analyse une vidéo et reçois des hashtags percutants pour toucher plus de monde.</p>
+        </div>
+        <div class="overview-badge">MIKO AI Prédictif</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Abonnés connectés</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Score vidéo</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Hashtags sugg.</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Améliorations</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-sections">
+      <div class="dashboard-column">
+        <div class="panel">
+          <h3>1. Choisis ta plateforme</h3>
+          <p>Sélectionne TikTok, Instagram ou Facebook pour connecter ton compte.</p>
+          <div class="platform-grid">
+            <button type="button" class="btn secondary platform-btn" data-platform="TikTok">TikTok</button>
+            <button type="button" class="btn secondary platform-btn" data-platform="Instagram">Instagram</button>
+            <button type="button" class="btn secondary platform-btn" data-platform="Facebook">Facebook</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="connect-panel">
+          <h3>2. Connecte ton compte</h3>
+          <p id="connect-message">Choisis une plateforme pour commencer.</p>
+          <div class="connect-controls">
+            <label>
+              Nom du compte
+              <input type="text" id="account-name" placeholder="@ton_compte" />
+            </label>
+            <label>
+              Abonnés actuels
+              <input type="number" id="follower-count" min="0" placeholder="Ex: 120" />
+            </label>
+          </div>
+          <button type="button" id="connect-account" class="btn primary">Connecter le compte</button>
+          <p class="form-note">Le compte doit avoir minimum 20 abonnés pour utiliser l’analyse.</p>
+          <p id="connect-feedback" class="feedback"></p>
+        </div>
+      </div>
+
+      <div class="dashboard-column">
+        <div class="panel hidden" id="analysis-panel">
+          <h3>3. Analyse ta vidéo</h3>
+          <label>
+            URL de la vidéo
+            <input type="url" id="video-url" placeholder="https://" />
+          </label>
+          <label>
+            Objectif
+            <select id="video-goal">
+              <option value="viral">Rendre viral</option>
+              <option value="vente">Cibler des acheteurs</option>
+              <option value="engagement">Augmenter l’engagement</option>
+            </select>
+          </label>
+          <button type="button" id="analyze-video" class="btn primary">Analyser la vidéo</button>
+          <div id="analysis-loader" class="analysis-loader hidden">
+            <div class="loader-ring"></div>
+            <div>
+              <p>MIKO analyse ton contenu...</p>
+              <p class="loader-dots"><span>.</span><span>.</span><span>.</span></p>
+            </div>
+          </div>
+          <p id="analysis-feedback" class="feedback"></p>
+        </div>
+
+        <div class="panel hidden" id="results-panel">
+          <h3>Résultats MIKO AI</h3>
+          <div class="result-summary">
+            <p><strong>Plateforme :</strong> <span id="result-platform">-</span></p>
+            <p><strong>Compte connecté :</strong> <span id="result-account">-</span></p>
+            <p><strong>Abonnés :</strong> <span id="result-followers">-</span></p>
+          </div>
+          <div class="analysis-results">
+            <div>
+              <span class="result-score" id="result-score">0</span>
+              <p>Indice de performance</p>
+            </div>
+            <div>
+              <p class="result-label">Hashtags recommandés</p>
+              <ul id="hashtags-list" class="hashtags-list"></ul>
+            </div>
+          </div>
+          <div class="improvements-card">
+            <h4>Suggestions</h4>
+            <ul id="improvement-list" class="action-list"></ul>
+          </div>
+          <p class="form-note">MIKO s’améliore à chaque analyse pour proposer de meilleurs hashtags et conseils sur le reach.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

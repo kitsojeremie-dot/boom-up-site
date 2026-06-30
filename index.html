@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boom Up | Connexion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-panel">
+      <div class="brand">
+        <span class="brand-mark">BU</span>
+        <div>
+          <h1>Boom Up</h1>
+          <p>Propulse tes réseaux avec MIKO AI.</p>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-header">
+          <h2>Connexion</h2>
+          <p>Connecte-toi pour découvrir ton tableau de bord et tes insights.</p>
+        </div>
+
+        <div class="button-grid">
+          <div class="social-action">
+            <button type="button" id="google-button" class="btn social-btn google">Continuer avec Google</button>
+            <p class="button-caption">Connexion rapide avec ton compte Google pour accéder immédiatement à ton tableau de bord.</p>
+          </div>
+          <div class="social-action">
+            <button type="button" id="apple-button" class="btn social-btn apple">Continuer avec Apple</button>
+            <p class="button-caption">Connexion Apple sécurisée : authentification rapide et privée, sans partage d’email.</p>
+          </div>
+          <div class="social-action">
+            <button type="button" id="tiktok-button" class="btn social-btn tiktok">Continuer avec TikTok</button>
+            <p class="button-caption">Connecte ton compte TikTok pour analyser tes vidéos et booster ton reach.</p>
+          </div>
+          <div class="social-action">
+            <button type="button" id="email-button" class="btn social-btn email">Continuer avec Email</button>
+            <p class="button-caption">Connexion par email pour créer un compte Boom Up sécurisé et utiliser l’IA.</p>
+          </div>
+        </div>
+
+        <div class="divider"><span>Ou</span></div>
+
+        <form id="login-form" class="login-form hidden">
+          <label>
+            Email
+            <input type="email" id="email" placeholder="nom@exemple.com" required />
+          </label>
+          <label>
+            Mot de passe
+            <input type="password" id="password" placeholder="••••••••" required minlength="6" />
+          </label>
+          <div class="login-actions">
+            <button type="submit" class="btn primary">Se connecter</button>
+            <button type="button" id="forgot-password" class="btn text-link">Mot de passe oublié ?</button>
+          </div>
+          <p class="form-note">Une connexion email sécurisée. Si le compte n’existe pas, il sera créé automatiquement.</p>
+          <p id="feedback" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="features-panel">
+      <h3>Ce que Boom Up te propose</h3>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h4>Analyse intelligente</h4>
+          <p>Suivi des performances de tes réseaux sociaux en temps réel.</p>
+        </article>
+        <article class="feature-card">
+          <h4>Recommandations MIKO</h4>
+          <p>Idées de contenus et optimisation de l’engagement.</p>
+        </article>
+        <article class="feature-card">
+          <h4>Tableau de bord moderne</h4>
+          <p>Vue claire de tes abonnés, taux d’engagement et activités récentes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
